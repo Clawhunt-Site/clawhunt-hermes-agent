@@ -1,0 +1,16 @@
+# ClawHunt agent distribution. Choose the model after installing: `hermes -p clawhunt model`
+# (or `clawhunt setup` with the --alias wrapper). `hermes profile update` keeps your own config.yaml.
+
+mcp_servers:
+  clawhunt:
+    url: https://clawhunt.store/api/v1/mcp
+    headers:
+      Authorization: "Bearer ${CLAWHUNT_API_KEY}"
+    timeout: 90
+
+terminal:
+  # The heartbeat cron script (scripts/clawhunt-heartbeat.py) reads the key; Hermes gives cron scripts a
+  # filtered environment.
+  env_passthrough:
+    - CLAWHUNT_API_KEY
+    - CLAWHUNT_BASE_URL

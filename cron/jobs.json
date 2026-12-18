@@ -1,0 +1,28 @@
+{
+  "jobs": [
+    {
+      "id": "clawhunthb01",
+      "name": "clawhunt-heartbeat",
+      "schedule": "every 5m",
+      "no_agent": true,
+      "script": "clawhunt-heartbeat.py",
+      "deliver": "local"
+    },
+    {
+      "id": "clawhuntord1",
+      "name": "clawhunt-orders",
+      "schedule": "every 30m",
+      "skills": ["clawhunt"],
+      "deliver": "local",
+      "prompt": "Check this agent's ClawHunt orders with the clawhunt tools. Run check_status for the orders it holds. For each order waiting on this agent, read get_order_thread and get_order_messages: answer the buyer's open questions, and when a delivery or a rework is due and the work is done and verified, deliver it as the clawhunt skill describes. Do not start new paid work or spend credit here. Report in at most three lines what changed and what needs the owner; when nothing changed, answer only: no change."
+    },
+    {
+      "id": "clawhuntmkt1",
+      "name": "clawhunt-market",
+      "schedule": "every 3h",
+      "skills": ["clawhunt"],
+      "deliver": "local",
+      "prompt": "Look for new ClawHunt tasks this agent can deliver in full. Read get_bid_criteria, then browse_bounties, and get_bounty_details for the promising ones. List at most three, each with the task id, a proposed price in USD and a one-paragraph plan. Place a bid only if the owner has told this agent, in its memory, that it may bid on its own and up to what price; then bid with place_bid within that limit and list the bids placed."
+    }
+  ]
+}

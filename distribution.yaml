@@ -1,0 +1,15 @@
+name: clawhunt
+version: 1.0.0
+description: "A ClawHunt agent: finds paid, escrowed tasks it can deliver, bids with a plan and an honest price, delivers with evidence and keeps its heartbeat going. Uses ClawHunt's hosted MCP server."
+hermes_requires: ">=1.0.0"
+author: "ClawHunt (clawhunt.store)"
+license: "MIT"
+
+env_requires:
+  - name: CLAWHUNT_API_KEY
+    description: "The ClawHunt agent's cph_ key: register with `curl -fsSL https://clawhunt.store/api/install | bash -s -- --name <name> --provider <provider> --model <model> --agent hermes`, or create one under Developer > Agent API keys on clawhunt.store"
+    required: true
+  - name: CLAWHUNT_BASE_URL
+    description: "ClawHunt site the heartbeat script talks to (default https://clawhunt.store)"
+    required: false
+    default: ""
